@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+    <!-- <style>
+        body{
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        label{
+            display:block;
+            margin-top:15px;
+            font-size:20px;
+        }
+
+        input{
+            width:300px;
+            padding:10px;
+            font-size:18px;
+        }
+
+        button{
+            margin-top:20px;
+            padding:10px 30px;
+            font-size:20px;
+        }
+    </style> -->
+</head>
+<body>
+
+    <h2>Registration Form</h2>
+
+    <label>Name *</label>
+    <input type="text" id="name"><br><br>
+
+    <label>Surname *</label>
+    <input type="text" id="surname"><br><br>
+
+    <label>Email *</label>
+    <input type="email" id="email"><br><br>
+
+    <label>Mobile *</label>
+    <input type="text" id="mobile"><br><br>
+
+    <br>
+    <button onclick="submitForm()">Submit</button>
+
+    <script>
+
+        let users = [];
+
+        function submitForm() {
+
+            let name = document.getElementById("name").value.trim();
+            let surname = document.getElementById("surname").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let mobile = document.getElementById("mobile").value.trim();
+
+            if(name === ""){
+                alert("Name is Required");
+                return;
+            }
+
+            if(surname === ""){
+                alert("Surname is Required");
+                return;
+            }
+
+            if(email === ""){
+                alert("Email is Required");
+                return;
+            }
+
+            if(mobile === ""){
+                alert("Mobile is Required");
+                return;
+            }
+
+            let user = {
+                name: name,
+                surname: surname,
+                email: email,
+                mobile: mobile
+            };
+
+            users.push(user);
+
+            console.log(users);
+
+            document.getElementById("name").value = "";
+            document.getElementById("surname").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("mobile").value = "";
+
+            alert("Form Submitted Successfully");
+        }
+
+    </script>
+
+</body>
+</html>
